@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
+    public float powerupForce = 15.0f;
     public bool hasPowerup= false;
     private GameObject focal;
     private Rigidbody playerRb;
@@ -34,6 +35,9 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
         {
+            Rigidbody enemyRb = collision.gameObject.GetComponent<Rigidbody>();
+            Vector3 awayFromPlayer = collision.gameObject.transform.position-transform.position;
+            enemyRb.AddForce(awayFromPlayer*powerupForce, ForceMode.Impulse);
             Debug.Log("Collided with" +  collision.gameObject.name + "with powerup set to" + hasPowerup);
         }
     }
