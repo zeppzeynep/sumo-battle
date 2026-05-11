@@ -10,15 +10,6 @@ public class Enemy : MonoBehaviour
     {
         enemyRb = GetComponent<Rigidbody>();
         player = GameObject.Find("Player");
-
-        if (player == null)
-        {
-            Debug.Log("PLAYER BULUNAMADI");
-        }
-        else
-        {
-            Debug.Log("PLAYER BULUNDU");
-        }
     }
 
     // Update is called once per frame
