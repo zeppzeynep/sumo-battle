@@ -1,7 +1,10 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
+    public GameObject powerupIndicator;
+    private Vector3 indicatorOffset= new Vector3(0, -0.2f, 0);
     public float powerupForce = 15.0f;
     public bool hasPowerup= false;
     private GameObject focal;
@@ -17,6 +20,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        powerupIndicator.transform.position = (transform.position) + indicatorOffset;
         float verticalInput = Input.GetAxis("Vertical");
         playerRb.AddForce(focal.transform.forward*speed*verticalInput);
         
@@ -28,6 +32,7 @@ public class PlayerController : MonoBehaviour
         {
             Destroy(other.gameObject);
             hasPowerup = true;
+            powerupIndicator.gameObject.SetActive(true);
         }
     }
 
@@ -38,7 +43,16 @@ public class PlayerController : MonoBehaviour
             Rigidbody enemyRb = collision.gameObject.GetComponent<Rigidbody>();
             Vector3 awayFromPlayer = collision.gameObject.transform.position-transform.position;
             enemyRb.AddForce(awayFromPlayer*powerupForce, ForceMode.Impulse);
-            Debug.Log("Collided with" +  collision.gameObject.name + "with powerup set to" + hasPowerup);
+            Debug.Log("Collided with" + collision.gameObject.name + "with powerup set to" + hasPowerup);
+            StartCoroutine(PowerupCountdownRoutine());
         }
+    }
+    
+    IEnumerator PowerupCountdownRoutine()
+    {
+        yield return new WaitForSeconds(7);
+        hasPowerup = false;
+        powerupIndicator.gameObject.SetActive(false);
+
     }
 }
