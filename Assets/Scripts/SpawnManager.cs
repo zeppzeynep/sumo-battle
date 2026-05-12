@@ -3,13 +3,15 @@ using UnityEngine;
 public class SpawnManager : MonoBehaviour
 {
     public int enemyCount;
+    public GameObject powerupPrefab;
     public GameObject enemyPrefab;
-    float spawnRange = 10;
+    float spawnRange = 9;
     public int waveNumber;
 
     void Start()
     {
-       SpawnEnemyWave(waveNumber);
+        Instantiate(powerupPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+        SpawnEnemyWave(waveNumber);
     }
 
     // Update is called once per frame
@@ -19,8 +21,10 @@ public class SpawnManager : MonoBehaviour
         if (enemyCount == 0) 
         {
             waveNumber++;
-            SpawnEnemyWave(waveNumber); 
-        };
+            SpawnEnemyWave(waveNumber);
+            Instantiate(powerupPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+        }
+        ;
     }
 
     private void SpawnEnemyWave(int enemyToSpawn)

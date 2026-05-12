@@ -3,7 +3,6 @@ using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    public int enemyCount;
     public GameObject powerupIndicator;
     private Vector3 indicatorOffset= new Vector3(0, -0.2f, 0);
     public float powerupForce = 15.0f;
@@ -21,7 +20,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
         powerupIndicator.transform.position = (transform.position) + indicatorOffset;
         float verticalInput = Input.GetAxis("Vertical");
         playerRb.AddForce(focal.transform.forward*speed*verticalInput);
