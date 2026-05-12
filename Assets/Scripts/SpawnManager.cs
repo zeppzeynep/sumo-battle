@@ -2,17 +2,25 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
+    public int enemyCount;
     public GameObject enemyPrefab;
     float spawnRange = 10;
+    public int waveNumber;
+
     void Start()
     {
-       SpawnEnemyWave(3);
+       SpawnEnemyWave(waveNumber);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
+        if (enemyCount == 0) 
+        {
+            waveNumber++;
+            SpawnEnemyWave(waveNumber); 
+        };
     }
 
     private void SpawnEnemyWave(int enemyToSpawn)

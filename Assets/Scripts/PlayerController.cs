@@ -3,6 +3,7 @@ using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
+    public int enemyCount;
     public GameObject powerupIndicator;
     private Vector3 indicatorOffset= new Vector3(0, -0.2f, 0);
     public float powerupForce = 15.0f;
@@ -11,20 +12,22 @@ public class PlayerController : MonoBehaviour
     private Rigidbody playerRb;
     private float speed = 5.0f;
 
+
     void Start()
     {
         focal = GameObject.Find("Focal Point");
         playerRb = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        enemyCount = FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length;
         powerupIndicator.transform.position = (transform.position) + indicatorOffset;
         float verticalInput = Input.GetAxis("Vertical");
         playerRb.AddForce(focal.transform.forward*speed*verticalInput);
         
     }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -35,7 +38,7 @@ public class PlayerController : MonoBehaviour
             powerupIndicator.gameObject.SetActive(true);
         }
     }
-
+    
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Enemy") && hasPowerup)
@@ -47,7 +50,7 @@ public class PlayerController : MonoBehaviour
             StartCoroutine(PowerupCountdownRoutine());
         }
     }
-    
+   
     IEnumerator PowerupCountdownRoutine()
     {
         yield return new WaitForSeconds(7);
