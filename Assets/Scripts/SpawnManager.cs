@@ -6,11 +6,11 @@ public class SpawnManager : MonoBehaviour
     public GameObject powerupPrefab;
     public GameObject enemyPrefab;
     float spawnRange = 9;
-    public int waveNumber;
+    public int waveNumber=1;
 
     void Start()
     {
-        Instantiate(powerupPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+        Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
         SpawnEnemyWave(waveNumber);
     }
 
@@ -22,7 +22,7 @@ public class SpawnManager : MonoBehaviour
         {
             waveNumber++;
             SpawnEnemyWave(waveNumber);
-            Instantiate(powerupPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+            Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
         }
         ;
     }
