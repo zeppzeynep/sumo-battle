@@ -6,14 +6,21 @@ public class SpawnManager : MonoBehaviour
     float spawnRange = 10;
     void Start()
     {
-       
-        Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+       SpawnEnemyWave(3);
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    private void SpawnEnemyWave(int enemyToSpawn)
+    {
+        for (int i = 0; i<enemyToSpawn; i++)
+        {
+            Instantiate(enemyPrefab, GenerateSpawnPosition(), enemyPrefab.transform.rotation);
+        };
     }
 
     private Vector3 GenerateSpawnPosition()
